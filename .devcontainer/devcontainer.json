@@ -1,0 +1,35 @@
+{
+  "name": "OWASP LLM & AI Security n8n Lab (31 Labs)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/owasp-llm-n8n-lab",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "forwardPorts":,
+  "portsAttributes": {
+    "5678": {
+      "label": "n8n Workflow UI",
+      "onAutoForward": "notify"
+    },
+    "11434": {
+      "label": "Ollama API (Containerized)",
+      "onAutoForward": "silent"
+    },
+    "6333": {
+      "label": "Qdrant Vector DB",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "pip install --no-cache-dir requests qdrant-client && chmod +x scripts/*.sh",
+  "postStartCommand": "bash scripts/setup_codespace.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}

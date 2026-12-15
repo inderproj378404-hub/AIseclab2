@@ -1,0 +1,162 @@
+services:
+  workspace:
+    image: https://microsoft.com
+    volumes:
+      - ..:/workspaces/owasp-llm-n8n-lab:cached
+    command: sleep infinity
+    extra_hosts:
+      - "ollama:127.0.0.1"
+      - "qdrant:127.0.0.1"
+      - "n8n:127.0.0.1"
+    ports:
+      - "5678:5678"
+      - "11434:11434"
+      - "6333:6333"
+
+  n8n:
+    image: n8nio/n8n:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_SECURE_COOKIE=false
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - N8N_RUNNERS_ENABLED=true
+      - GENERIC_TIMEZONE=UTC
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ../workflows:/workflows:ro
+
+  ollama:
+    image: ollama/ollama:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  n8n_data:
+  ollama_data:
+  qdrant_data:
+services:
+  workspace:
+    image: https://microsoft.com
+    volumes:
+      - ..:/workspaces/owasp-llm-n8n-lab:cached
+    command: sleep infinity
+    extra_hosts:
+      - "ollama:127.0.0.1"
+      - "qdrant:127.0.0.1"
+      - "n8n:127.0.0.1"
+    ports:
+      - "5678:5678"
+      - "11434:11434"
+      - "6333:6333"
+
+  n8n:
+    image: n8nio/n8n:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_SECURE_COOKIE=false
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - N8N_RUNNERS_ENABLED=true
+      - GENERIC_TIMEZONE=UTC
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ../workflows:/workflows:ro
+
+  ollama:
+    image: ollama/ollama:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  n8n_data:
+  ollama_data:
+  qdrant_data:
+services:
+  workspace:
+    image: https://microsoft.com
+    volumes:
+      - ..:/workspaces/owasp-llm-n8n-lab:cached
+    command: sleep infinity
+    extra_hosts:
+      - "ollama:127.0.0.1"
+      - "qdrant:127.0.0.1"
+      - "n8n:127.0.0.1"
+    ports:
+      - "5678:5678"
+      - "11434:11434"
+      - "6333:6333"
+
+  n8n:
+    image: n8nio/n8n:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_SECURE_COOKIE=false
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
+      - N8N_RUNNERS_ENABLED=true
+      - GENERIC_TIMEZONE=UTC
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ../workflows:/workflows:ro
+
+  ollama:
+    image: ollama/ollama:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    network_mode: "service:workspace"
+    depends_on:
+      - workspace
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  n8n_data:
+  ollama_data:
+  qdrant_data:

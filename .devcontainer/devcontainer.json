@@ -2,7 +2,7 @@
   "name": "OWASP LLM & AI Security n8n Lab (31 Labs)",
   "dockerComposeFile": "docker-compose.yml",
   "service": "workspace",
-  "workspaceFolder": "/workspaces/owasp-llm-n8n-lab",
+  "workspaceFolder": "/workspaces/AIseclab2",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {},
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}

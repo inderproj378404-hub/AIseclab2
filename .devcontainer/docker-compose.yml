@@ -1,8 +1,8 @@
 services:
   workspace:
-    image: https://microsoft.com
+    image: python:3.11-bookworm
     volumes:
-      - ..:/workspaces/owasp-llm-n8n-lab:cached
+      - ..:/workspaces/AIseclab2:cached
     command: sleep infinity
     extra_hosts:
       - "ollama:127.0.0.1"
